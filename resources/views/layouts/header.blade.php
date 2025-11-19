@@ -9,15 +9,47 @@
             <a href="{{ route('register') }}" class="btn btn-secondary">Đăng ký</a>
             <a href="{{ route('login') }}" class="btn btn-primary">Đăng nhập</a>
         @else
-            <div class="user-menu">
-                <div class="user-avatar">{{ substr(auth()->user()->name, 0, 1) }}</div>
-                <span>{{ auth()->user()->name }}</span>
+            <div class="user-dropdown">
+                <button class="user-menu-button" onclick="toggleUserDropdown()">
+                    <div class="user-avatar-img">
+                        @if(auth()->user()->avatar)
+                            <img src="{{ asset('storage/' . auth()->user()->avatar) }}" alt="{{ auth()->user()->name }}">
+                        @else
+                            <span>{{ substr(auth()->user()->name, 0, 1) }}</span>
+                        @endif
+                    </div>
+                    <span class="user-name">{{ auth()->user()->name }}</span>
+                    <span style="font-size: 12px;">▼</span>
+                </button>
+                
+                <div class="user-dropdown-menu" id="userDropdownMenu">
+                    <a href="{{ route('user.profile.edit') }}" class="dropdown-item">
+                        ⚙️ Cài đặt tài khoản
+                    </a>
+                    <div class="dropdown-divider"></div>
+                    <form action="{{ route('logout') }}" method="POST">
+                        @csrf
+                        <button type="submit" class="dropdown-item">
+                            🚪 Đăng xuất
+                        </button>
+                    </form>
+                </div>
             </div>
-            <form action="{{ route('logout') }}" method="POST" style="display: inline;">
-                @csrf
-                <button type="submit" class="btn btn-secondary">Đăng xuất</button>
-            </form>
         @endguest
     </div>
 </header>
+
+<script>
+function toggleUserDropdown() {
+    const menu = document.getElementById('userDropdownMenu');
+    menu.classList.toggle('show');
+}
+
+document.addEventListener('click', function(e) {
+    const dropdown = document.querySelector('.user-dropdown');
+    if (dropdown && !dropdown.contains(e.target)) {
+        document.getElementById('userDropdownMenu').classList.remove('show');
+    }
+});
+</script>
 

@@ -36,6 +36,12 @@ Route::middleware('auth')->group(function () {
     Route::get('/recommendations', [\App\Http\Controllers\User\HistoryController::class, 'recommendations'])->name('user.recommendations');
     Route::post('/history/save', [\App\Http\Controllers\User\HistoryController::class, 'store'])->name('user.history.save');
 
+    Route::get('/profile/edit', [\App\Http\Controllers\User\ProfileController::class, 'edit'])->name('user.profile.edit');
+    Route::put('/profile/update', [\App\Http\Controllers\User\ProfileController::class, 'update'])->name('user.profile.update');
+    Route::post('/profile/avatar', [\App\Http\Controllers\User\ProfileController::class, 'updateAvatar'])->name('user.profile.update-avatar');
+    Route::delete('/profile/avatar', [\App\Http\Controllers\User\ProfileController::class, 'deleteAvatar'])->name('user.profile.delete-avatar');
+    Route::put('/profile/password', [\App\Http\Controllers\User\ProfileController::class, 'updatePassword'])->name('user.profile.update-password');
+
     Route::get('/user/playlists-list', function() {
         return response()->json(auth()->user()->playlists()->withCount('songs')->get());
     });
