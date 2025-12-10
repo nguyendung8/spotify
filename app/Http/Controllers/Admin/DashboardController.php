@@ -33,11 +33,6 @@ class DashboardController extends Controller
             ->take(10)
             ->get();
 
-        $topArtists = Artist::withCount('followers')
-            ->orderBy('followers_count', 'desc')
-            ->take(10)
-            ->get();
-
         $recentUsers = User::latest()->take(10)->get();
 
         $recentSongs = Song::with('artists', 'album')
@@ -57,7 +52,6 @@ class DashboardController extends Controller
         return view('admin.dashboard', compact(
             'stats',
             'topSongs',
-            'topArtists',
             'recentUsers',
             'recentSongs',
             'playsPerDay'

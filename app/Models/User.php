@@ -45,11 +45,6 @@ class User extends Authenticatable
         return $this->hasMany(Notification::class);
     }
 
-    public function follows()
-    {
-        return $this->hasMany(UserFollow::class);
-    }
-
     public function likes()
     {
         return $this->hasMany(UserLike::class);

@@ -23,11 +23,6 @@ class HomeController extends Controller
             ->take(10)
             ->get();
 
-        $featuredArtists = Artist::withCount('followers')
-            ->orderBy('followers_count', 'desc')
-            ->take(6)
-            ->get();
-
         $newAlbums = Album::with('artist')
             ->latest()
             ->take(8)
@@ -38,7 +33,6 @@ class HomeController extends Controller
         return view('home', compact(
             'recentSongs',
             'popularSongs',
-            'featuredArtists',
             'newAlbums',
             'genres'
         ));

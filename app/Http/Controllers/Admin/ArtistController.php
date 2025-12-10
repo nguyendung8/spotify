@@ -11,7 +11,7 @@ class ArtistController extends Controller
 {
     public function index(Request $request)
     {
-        $query = Artist::withCount(['songs', 'albums', 'followers']);
+        $query = Artist::withCount(['songs', 'albums']);
 
         if ($request->filled('search')) {
             $query->where('name', 'like', '%' . $request->search . '%');

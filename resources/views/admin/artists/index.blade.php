@@ -17,10 +17,10 @@
     <div class="form-section" style="padding: 20px 24px; margin-bottom: 24px;">
         <form method="GET" action="{{ route('admin.artists.index') }}">
             <div style="display: flex; gap: 12px;">
-                <input 
-                    type="text" 
-                    name="search" 
-                    class="form-control" 
+                <input
+                    type="text"
+                    name="search"
+                    class="form-control"
                     placeholder="Tìm kiếm theo tên nghệ sĩ..."
                     value="{{ request('search') }}"
                     style="flex: 1;"
@@ -40,7 +40,6 @@
                     <th>Tên nghệ sĩ</th>
                     <th>Số bài hát</th>
                     <th>Số album</th>
-                    <th>Followers</th>
                     <th>Ngày tạo</th>
                     <th style="width: 180px;">Hành động</th>
                 </tr>
@@ -51,7 +50,7 @@
                     <td>{{ $artist->id }}</td>
                     <td>
                         @if($artist->avatar)
-                            <img src="{{ asset('storage/' . $artist->avatar) }}" 
+                            <img src="{{ asset('storage/' . $artist->avatar) }}"
                                  style="width: 56px; height: 56px; border-radius: 50%; object-fit: cover;"
                                  alt="{{ $artist->name }}">
                         @else
@@ -75,8 +74,6 @@
                         <span class="badge badge-info">{{ $artist->albums_count }} album</span>
                     </td>
                     <td>
-                        <span class="badge badge-warning">{{ $artist->followers_count }} người</span>
-                    </td>
                     <td style="font-size: 12px; color: var(--text-subdued);">
                         {{ $artist->created_at->format('d/m/Y') }}
                     </td>
@@ -85,8 +82,8 @@
                             <a href="{{ route('admin.artists.edit', $artist) }}" class="btn btn-sm btn-secondary">
                                 ✏️ Sửa
                             </a>
-                            <form action="{{ route('admin.artists.destroy', $artist) }}" 
-                                  method="POST" 
+                            <form action="{{ route('admin.artists.destroy', $artist) }}"
+                                  method="POST"
                                   style="display: inline;"
                                   onsubmit="return confirm('Bạn có chắc muốn xóa nghệ sĩ này? (Chỉ xóa được nếu chưa có bài hát)')">
                                 @csrf

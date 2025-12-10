@@ -6,7 +6,6 @@ use App\Http\Controllers\Controller;
 use App\Models\Playlist;
 use App\Models\Song;
 use App\Models\Album;
-use App\Models\Artist;
 use Illuminate\Http\Request;
 
 class LibraryController extends Controller
@@ -34,13 +33,6 @@ class LibraryController extends Controller
             ->latest()
             ->get();
 
-        $followedArtists = Artist::whereHas('followers', function($query) use ($user) {
-                $query->where('user_id', $user->id);
-            })
-            ->withCount('songs')
-            ->latest()
-            ->get();
-
         $recentlyPlayed = Song::with(['artists', 'album'])
             ->whereHas('listeningHistory', function($query) use ($user) {
                 $query->where('user_id', $user->id);
@@ -54,7 +46,6 @@ class LibraryController extends Controller
             'playlists',
             'likedSongs',
             'likedAlbums',
-            'followedArtists',
             'recentlyPlayed'
         ));
     }
@@ -79,18 +70,6 @@ class LibraryController extends Controller
             ->paginate(50);
 
         return view('library.liked-songs', compact('songs'));
-    }
-
-    public function followedArtists()
-    {
-        $artists = Artist::whereHas('followers', function($query) {
-                $query->where('user_id', auth()->id());
-            })
-            ->withCount(['songs', 'albums'])
-            ->latest()
-            ->paginate(20);
-
-        return view('library.followed-artists', compact('artists'));
     }
 }
 

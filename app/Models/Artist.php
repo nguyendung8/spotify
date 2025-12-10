@@ -25,12 +25,6 @@ class Artist extends Model
         return $this->belongsToMany(Song::class, 'song_artist');
     }
 
-    public function followers()
-    {
-        return $this->hasMany(UserFollow::class, 'following_id')
-            ->where('following_type', 'artist');
-    }
-
     public function likes()
     {
         return $this->hasMany(UserLike::class, 'item_id')

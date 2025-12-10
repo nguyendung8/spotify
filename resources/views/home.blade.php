@@ -89,31 +89,6 @@
     </section>
     @endif
 
-    @if($featuredArtists->count() > 0)
-    <section class="section">
-        <div class="section-header">
-            <h2 class="section-title">Nghệ sĩ nổi bật</h2>
-            <a href="#" class="section-link">Xem tất cả</a>
-        </div>
-
-        <div class="cards-grid">
-            @foreach($featuredArtists as $artist)
-            <div class="card">
-                <div class="card-image" style="border-radius: 50%;">
-                    @if($artist->avatar)
-                        <img src="{{ asset('storage/' . $artist->avatar) }}" alt="{{ $artist->name }}" style="border-radius: 50%;">
-                    @else
-                        👤
-                    @endif
-                </div>
-                <div class="card-title">{{ $artist->name }}</div>
-                <div class="card-subtitle">Nghệ sĩ</div>
-            </div>
-            @endforeach
-        </div>
-    </section>
-    @endif
-
     @if($newAlbums->count() > 0)
     <section class="section">
         <div class="section-header">

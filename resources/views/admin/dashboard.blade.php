@@ -90,22 +90,20 @@
 
         <div class="data-table">
             <div class="table-header">
-                <h3 class="table-title">⭐ Top 10 Nghệ sĩ được follow</h3>
+                <h3 class="table-title">⭐ Top 10 Bài hát được nghe nhiều nhất</h3>
             </div>
             <table>
                 <thead>
                     <tr>
                         <th>#</th>
                         <th>Nghệ sĩ</th>
-                        <th>Followers</th>
                     </tr>
                 </thead>
                 <tbody>
-                    @forelse($topArtists as $index => $artist)
+                    @forelse($topSongs as $index => $song)
                     <tr>
                         <td>{{ $index + 1 }}</td>
-                        <td>{{ $artist->name }}</td>
-                        <td><span class="badge badge-info">{{ number_format($artist->followers_count) }}</span></td>
+                        <td>{{ $song->title }}</td>
                     </tr>
                     @empty
                     <tr>
