@@ -30,7 +30,6 @@ Route::middleware('auth')->group(function () {
     Route::get('/library', [LibraryController::class, 'index'])->name('library');
     Route::get('/library/playlists', [LibraryController::class, 'playlists'])->name('library.playlists');
     Route::get('/library/liked-songs', [LibraryController::class, 'likedSongs'])->name('library.liked-songs');
-    Route::get('/library/followed-artists', [LibraryController::class, 'followedArtists'])->name('library.followed-artists');
 
     Route::get('/history', [\App\Http\Controllers\User\HistoryController::class, 'index'])->name('user.history');
     Route::get('/recommendations', [\App\Http\Controllers\User\HistoryController::class, 'recommendations'])->name('user.recommendations');

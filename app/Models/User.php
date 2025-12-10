@@ -40,11 +40,6 @@ class User extends Authenticatable
         return $this->hasMany(ListeningHistory::class);
     }
 
-    public function notifications()
-    {
-        return $this->hasMany(Notification::class);
-    }
-
     public function likes()
     {
         return $this->hasMany(UserLike::class);
@@ -58,10 +53,5 @@ class User extends Authenticatable
     public function likedSongs()
     {
         return $this->likes()->where('item_type', 'song');
-    }
-
-    public function followedArtists()
-    {
-        return $this->follows()->where('following_type', 'artist');
     }
 }

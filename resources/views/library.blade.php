@@ -8,7 +8,6 @@
         <div style="display: flex; gap: 12px;">
             <a href="{{ route('library.playlists') }}" class="btn btn-secondary btn-sm">📚 Playlists</a>
             <a href="{{ route('library.liked-songs') }}" class="btn btn-secondary btn-sm">❤️ Bài hát yêu thích</a>
-            <a href="{{ route('library.followed-artists') }}" class="btn btn-secondary btn-sm">👤 Nghệ sĩ theo dõi</a>
         </div>
     </div>
 
@@ -45,7 +44,7 @@
                         @else
                             🎵
                         @endif
-                        <button 
+                        <button
                             class="card-play-btn"
                             data-play-song="{{ $song->id }}"
                             data-song-title="{{ $song->title }}"
@@ -70,30 +69,6 @@
     </section>
     @endif
 
-    @if($followedArtists->count() > 0)
-    <section class="section">
-        <div class="section-header">
-            <h2 class="section-title">Nghệ sĩ theo dõi</h2>
-            <a href="{{ route('library.followed-artists') }}" class="section-link">Xem tất cả</a>
-        </div>
-        <div class="cards-grid">
-            @foreach($followedArtists->take(6) as $artist)
-                <div class="card">
-                    <div class="card-image" style="border-radius: 50%;">
-                        @if($artist->avatar)
-                            <img src="{{ asset('storage/' . $artist->avatar) }}" alt="{{ $artist->name }}" style="border-radius: 50%;">
-                        @else
-                            👤
-                        @endif
-                    </div>
-                    <div class="card-title">{{ $artist->name }}</div>
-                    <div class="card-subtitle">{{ $artist->songs_count }} bài hát</div>
-                </div>
-            @endforeach
-        </div>
-    </section>
-    @endif
-
     @if($recentlyPlayed->count() > 0)
     <section class="section">
         <div class="section-header">
@@ -108,7 +83,7 @@
                         @else
                             🎵
                         @endif
-                        <button 
+                        <button
                             class="card-play-btn"
                             data-play-song="{{ $song->id }}"
                             data-song-title="{{ $song->title }}"
@@ -133,7 +108,7 @@
     </section>
     @endif
 
-    @if($playlists->count() === 0 && $likedSongs->count() === 0 && $followedArtists->count() === 0 && $recentlyPlayed->count() === 0)
+    @if($playlists->count() === 0 && $likedSongs->count() === 0 && $recentlyPlayed->count() === 0)
     <div style="text-align: center; padding: 100px 20px; color: var(--text-subdued);">
         <div style="font-size: 64px; margin-bottom: 16px;">📚</div>
         <h2 style="font-size: 32px; font-weight: 800; margin-bottom: 12px;">Thư viện trống</h2>
